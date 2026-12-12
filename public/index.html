@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You bookmarked it. Let your AI run it on you.</title>
+<meta name="description" content="Dan Koe's 1-day reset, run on you by the AI that already knows you. One tap for ChatGPT or Claude. A receipts version for Claude Code, Codex and Cursor.">
+<meta name="theme-color" content="#060606">
+<meta property="og:title" content="You bookmarked it. You never read it.">
+<meta property="og:description" content="Let your AI run Dan Koe's 1-day reset on you. One tap.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://feedit.animevocab.workers.dev/og.png">
+<meta property="og:url" content="https://feedit.animevocab.workers.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="You bookmarked it. You never read it.">
+<meta name="twitter:description" content="Let your AI run Dan Koe's 1-day reset on you. One tap.">
+<meta name="twitter:image" content="https://feedit.animevocab.workers.dev/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23fff' text-anchor='middle'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-italic.woff2) format("woff2")}
+:root{
+  --bg:#060606;--fg:#f4f2ee;--mute:rgba(244,242,238,.55);--faint:rgba(244,242,238,.3);--line:rgba(255,255,255,.09);
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--sans);overflow-x:hidden;min-height:100vh}
+body::before{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(55% 45% at 72% 55%,rgba(90,140,120,.12),transparent 70%),radial-gradient(40% 35% at 20% 15%,rgba(190,120,80,.08),transparent 70%)}
+
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));
+  display:grid;gap:34px;align-items:center;min-height:100vh;animation:in .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.left{display:flex;flex-direction:column;gap:22px}
+.kicker{font:500 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,10.5vw,80px);line-height:.98;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--mute)}
+.sub{color:var(--mute);font:400 15.5px/1.5 var(--sans);max-width:40ch}
+
+.seg{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:4px;align-self:flex-start}
+.seg span{font:500 12px var(--sans);color:var(--faint);padding:0 8px 0 10px;letter-spacing:.04em}
+.seg button{appearance:none;border:0;background:none;color:var(--mute);font:600 13px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--fg);color:#060606}
+
+.actions{display:flex;flex-direction:column;gap:10px;max-width:440px}
+.row{display:flex;gap:10px}
+.btn{appearance:none;border:0;cursor:pointer;text-decoration:none;font:600 16px/1 var(--sans);letter-spacing:-.01em;border-radius:999px;padding:17px 22px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,background .2s;flex:1;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--fg);color:#060606}
+.btn.primary:hover{background:#fff}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn:focus-visible,.agent:focus-visible,.link:focus-visible,.seg button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.agent{appearance:none;cursor:pointer;text-align:left;color:var(--fg);border:0;border-radius:22px;padding:18px 20px;position:relative;
+  background:linear-gradient(#0d0d0d,#0d0d0d) padding-box,linear-gradient(120deg,rgba(255,190,140,.55),rgba(120,200,170,.45),rgba(140,160,255,.5)) border-box;border:1px solid transparent;
+  display:flex;flex-direction:column;gap:6px;transition:transform .15s,background .2s}
+.agent:hover{background:linear-gradient(#141414,#141414) padding-box,linear-gradient(120deg,rgba(255,190,140,.8),rgba(120,200,170,.7),rgba(140,160,255,.75)) border-box}
+.agent:active{transform:scale(.985)}
+.agent b{font:600 16px var(--sans);display:flex;align-items:center;gap:8px}
+.agent small{font:400 13.5px/1.45 var(--sans);color:var(--mute)}
+.tag{font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#060606;background:linear-gradient(120deg,#ffc8a0,#9fe0c8);padding:3px 7px;border-radius:999px}
+.links{display:flex;gap:6px 16px;flex-wrap:wrap;padding-left:4px}
+.link{background:none;border:0;color:var(--mute);font:500 13.5px var(--sans);cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--faint)}
+.link:hover{color:var(--fg)}
+.fine{font:400 12.5px/1.55 var(--sans);color:var(--faint)}
+.fine a{color:var(--mute)}
+
+.right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.label{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.term{background:#0b0c0c;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 100px -30px rgba(0,0,0,.9),0 30px 80px -40px rgba(90,160,130,.35);overflow:hidden}
+.term .bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#2c2c2e}
+.term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:8px;font:500 12px var(--mono);color:rgba(255,255,255,.4)}
+.term .out{font:400 clamp(11.5px,3.1vw,13.5px)/1.6 var(--mono);color:#e8e6e1;padding:16px 16px 20px;min-height:16em}
+.term .ln{white-space:pre-wrap;word-break:break-word;min-height:1.6em}
+.term .kv{display:grid;grid-template-columns:9.5ch 1fr;column-gap:1ch}
+.term .dim{color:rgba(232,230,225,.42)}.term .key{color:#9fe0c8}.term .hi{color:#ffc8a0}.term .cur{display:inline-block;width:.6em;height:1.1em;background:#e8e6e1;vertical-align:-.2em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+details{max-width:440px}
+details pre{margin-top:10px;font:400 12px/1.55 var(--mono);color:var(--mute);background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:14px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+summary{list-style:none;cursor:pointer;color:var(--mute);font:500 13.5px var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--faint);display:inline-block;padding:6px 0}
+summary::-webkit-details-marker{display:none}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:60;
+  background:var(--fg);color:#060606;font:600 14px var(--sans);padding:13px 18px;border-radius:999px;box-shadow:0 20px 50px -10px rgba(0,0,0,.7);transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:920px){
+  main{grid-template-columns:minmax(0,1.05fr) minmax(0,540px);gap:64px;padding-top:40px;padding-bottom:40px}
+  h1{font-size:clamp(50px,4.6vw,70px)}
+  .term .out{font-size:12.5px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  main{grid-template-columns:1fr 1fr;gap:28px}
+  h1{font-size:clamp(30px,4.6vw,46px)}
+  .term .out{font-size:10.5px}
+}
+@media (max-width:360px){.btn{font-size:14.5px;padding:15px 12px} .row{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main>
+  <section class="left" aria-labelledby="h">
+    <span class="kicker">Dan Koe's 1-day reset · for the bookmarkers</span>
+    <h1 id="h">You bookmarked it.<br>You never read it.<br><em>Let your AI run it on&nbsp;you.</em></h1>
+    <p class="sub">One tap. It uses everything your AI already remembers about you, and it will not be nice about it.</p>
+    <div class="seg" role="group" aria-label="Honesty">
+      <span>honesty</span>
+      <button data-tone="brutal" aria-pressed="true">Brutal</button>
+      <button data-tone="kind" aria-pressed="false">Kind</button>
+    </div>
+    <div class="actions">
+      <div class="row">
+        <a class="btn primary" id="gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Open in ChatGPT <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" id="claude" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="agent" id="agent">
+        <b>Copy for your agent <span class="tag">receipts</span></b>
+        <small>Claude Code · Codex · Cursor · OpenCode. It reads your git and shell history first, so every line comes with a number. Read-only.</small>
+      </button>
+      <div class="links">
+        <button class="link" id="other">copy for any other AI</button>
+        <details id="peek"><summary>see the exact prompt</summary><pre id="prompt"></pre></details>
+      </div>
+    </div>
+    <p class="fine">Nothing is sent to us: this page only hands your AI a prompt. Based on Dan Koe's <a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1" target="_blank" rel="noopener">How to fix your entire life in 1 day</a>.</p>
+  </section>
+  <section class="right" aria-label="Example result">
+    <span class="label">what comes back (agent version)</span>
+    <div class="term"><div class="bar"><i></i><i></i><i></i><span>claude ~ </span></div><div class="out" id="out" aria-live="off"></div></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

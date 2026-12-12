@@ -1,1 +1,1 @@
-{ "name": "feedit", "private": true, "type": "module", "scripts": { "test": "node --test test/*.test.mjs" } }
+{"name":"feedit","private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs"},"devDependencies":{"playwright-core":"1.58"}}
