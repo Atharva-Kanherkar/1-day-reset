@@ -6,12 +6,12 @@
 <title>Dan Koe's How to fix your entire life in 1 day, run on you by your AI</title>
 <meta name="description" content="Dan Koe's How to fix your entire life in 1 day, run on you by the AI that already knows you. ChatGPT, Claude, Gemini, Grok, Perplexity and more, plus an open-source skill for Claude Code, Codex, Cursor and OpenCode.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f9fd" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Dan Koe's How to fix your entire life in 1 day, run on you by your AI">
 <meta property="og:description" content="What do your past chats say about you? Try the reset with ChatGPT, Claude, Gemini or your coding agent.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://1-day-reset.vercel.app/og.png?v=3">
+<meta property="og:image" content="https://1-day-reset.vercel.app/og.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dan Koe’s How to fix your entire life in 1 day. Example AI response about planning a book but never writing a paragraph.">
@@ -20,26 +20,27 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dan Koe's How to fix your entire life in 1 day, run on you by your AI">
 <meta name="twitter:description" content="What do your past chats say about you? Try the reset with ChatGPT, Claude, Gemini or your coding agent.">
-<meta name="twitter:image" content="https://1-day-reset.vercel.app/og.png?v=3">
+<meta name="twitter:image" content="https://1-day-reset.vercel.app/og.png?v=4">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque.woff2" crossorigin>
 <style>
 @font-face{font-family:DMSans;src:url(/fonts/dm-sans.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Bricolage;font-weight:200 800;src:url(/fonts/bricolage-grotesque.woff2);font-display:swap}
 :root{
-  --bg:#f7f9fd;--panel:#ffffff;--ink:#0b1020;--mute:#526078;--faint:#9a9aa1;--line:rgba(30,52,100,.08);--line2:rgba(30,52,100,.14);
-  --logo:#eef2fc;--chip:#e6ebf6;--shadow:0 1px 2px rgba(30,52,100,.05),0 8px 24px -14px rgba(30,52,100,.18);--lift:0 2px 4px rgba(30,52,100,.05),0 18px 40px -18px rgba(30,52,100,.28);
-  --ok:#16a34a;--term:#111a30;--termink:#eef3ff;
+  --bg:#ffffff;--panel:#ffffff;--ink:#000000;--mute:#555555;--faint:#999999;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.14);
+  --logo:#f5f5f5;--chip:#eeeeee;--shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -14px rgba(0,0,0,.18);--lift:0 2px 4px rgba(0,0,0,.05),0 18px 40px -18px rgba(0,0,0,.28);
+  --term:#141414;--termink:#ffffff;
   --sans:DMSans,ui-sans-serif,system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  --r:13px;--accent:#2456db;
+  --r:13px;--accent:var(--ink);
 }
 @media (prefers-color-scheme:dark){
-  :root{--accent:#91b4ff;--bg:#0b1020;--panel:#131c30;--ink:#f3f6ff;--mute:#b1bed7;--faint:#6f6f78;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
-    --logo:#202c45;--chip:#1e2940;--shadow:0 1px 2px rgba(0,0,0,.4);--lift:0 18px 40px -18px rgba(0,0,0,.8);--ok:#22c55e;--term:#111a30}
+  :root{--bg:#000000;--panel:#141414;--ink:#ffffff;--mute:#bbbbbb;--faint:#777777;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+    --logo:#222222;--chip:#262626;--shadow:0 1px 2px rgba(0,0,0,.4);--lift:0 18px 40px -18px rgba(0,0,0,.8);--term:#141414}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+::selection{background:var(--ink);color:var(--bg)}
 html,body{background:var(--bg);color:var(--ink)}
 body{font-family:var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;-webkit-tap-highlight-color:transparent;line-height:1.4}
 a{color:inherit}
@@ -94,6 +95,8 @@ section.picker{padding-top:0}
 .tile:active{transform:scale(.97)}
 .tile:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,summary:focus-visible,.copybtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .logo{width:40px;height:40px;border-radius:12px;background:var(--logo);display:grid;place-items:center;flex:none}
+.logo svg,.skillrow .agents svg{filter:grayscale(1)}
+@media(prefers-color-scheme:dark){.logo svg,.skillrow .agents svg{filter:grayscale(1) brightness(1.6)}}
 .logo svg{width:24px;height:24px;display:block}
 .tile .go{position:absolute;top:12px;right:12px;width:16px;height:16px;color:var(--mute);transition:color .18s,transform .18s}
 .tile:hover .go{color:var(--ink);transform:translate(1px,-1px)}
@@ -106,7 +109,7 @@ section.picker{padding-top:0}
 .tile .logo svg{height:27px;width:27px}
 .tile .go{top:8px;right:7px;width:13px;height:13px}
 .name{font-size:14px}
-.sample{background:var(--panel);border:1px solid var(--line2);box-shadow:0 14px 32px -18px #234d9c29;border-radius:16px;padding:clamp(18px,2.6vw,32px)}
+.sample{background:var(--panel);border:1px solid var(--line2);box-shadow:0 14px 32px -18px #00000018;border-radius:16px;padding:clamp(18px,2.6vw,32px)}
 .sample header,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sample header{font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
 .tabs button{border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font:550 14px var(--sans);color:var(--mute);min-height:44px}
@@ -147,7 +150,7 @@ footer a{color:var(--mute)}
 .cmd{display:flex;align-items:center;gap:12px;background:var(--term);color:var(--termink);border-radius:var(--r);padding:12px 12px 12px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),var(--shadow)}
 .cmd code{flex:1;min-width:0;font:400 clamp(12.5px,3.4vw,14.5px)/1.5 var(--mono);overflow-wrap:anywhere}
 .cmd code span{display:inline-block;max-width:100%}
-.cmd code b{color:#99c2ff;font-weight:400;margin-right:.6ch;-webkit-user-select:none;user-select:none}
+.cmd code b{color:#cccccc;font-weight:400;margin-right:.6ch;-webkit-user-select:none;user-select:none}
 .cmd .copybtn{background:rgba(255,255,255,.1);color:var(--termink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);flex:none}
 .skillrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:12px;font:500 13px/1.4 var(--sans);color:var(--mute)}
 .skillrow .agents{display:flex;align-items:center;gap:6px}
