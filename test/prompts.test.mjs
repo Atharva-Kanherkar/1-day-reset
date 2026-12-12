@@ -98,3 +98,26 @@ test('script integration: right totals, no secrets, HOME untouched', () => {
   assert.match(out, /active \| 3 \|/);
   assert.ok(!/\bdep \|/.test(out) && !/\btheirs \|/.test(out), out);
 });
+
+test('skill.sync', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { buildSkill, SKILL_DIR } = await import('../scripts/build-skill.mjs');
+  const { RECEIPTS, SCRIPT } = await import('../public/prompts.js');
+  const { skill, receipts } = buildSkill();
+  assert.equal(readFileSync(SKILL_DIR + 'SKILL.md', 'utf8'), skill, 'SKILL.md is stale: run node scripts/build-skill.mjs');
+  assert.equal(readFileSync(SKILL_DIR + 'scripts/receipts.sh', 'utf8'), receipts, 'receipts.sh is stale');
+  assert.ok(receipts.includes(RECEIPTS) && SCRIPT.includes(RECEIPTS));
+});
+
+test('skill.frontmatter', async () => {
+  const { buildSkill } = await import('../scripts/build-skill.mjs');
+  const { skill } = buildSkill();
+  const m = skill.match(/^---\nname: (.+)\ndescription: (.+)\n---\n/);
+  assert.ok(m, 'frontmatter');
+  assert.equal(m[1], '1-day-reset');
+  assert.match(m[1], /^[a-z0-9]+(-[a-z0-9]+)*$/);
+  assert.ok(m[2].length < 1024, String(m[2].length));
+  assert.match(skill, /scripts\/receipts\.sh/);
+  assert.match(skill, /THE 1-DAY RESET[\s\S]*\n1-day-reset\.vercel\.app\n```/);
+  assert.match(skill, /Read-only\./);
+});

@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>You bookmarked it. Let your AI run it on you.</title>
-<meta name="description" content="Dan Koe's 1-day reset, run on you by the AI that already knows you. ChatGPT, Claude, Gemini, Grok, Perplexity and more. A receipts version for Claude Code, Codex and Cursor.">
+<title>Dan Koe's How to fix your entire life in 1 day, run on you by your AI</title>
+<meta name="description" content="Dan Koe's How to fix your entire life in 1 day, run on you by the AI that already knows you. ChatGPT, Claude, Gemini, Grok, Perplexity and more, plus an open-source skill for Claude Code, Codex, Cursor and OpenCode.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="You bookmarked it. Let your AI run it on you.">
-<meta property="og:description" content="Dan Koe's 1-day reset in one tap. ChatGPT, Claude, Gemini, Grok and more.">
+<meta property="og:title" content="Dan Koe's How to fix your entire life in 1 day, run on you by your AI">
+<meta property="og:description" content="You bookmarked it. Now let your AI run it on you. One tap for ChatGPT, Claude, Gemini, Grok and more.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://feedit.animevocab.workers.dev/og.png">
-<meta property="og:url" content="https://feedit.animevocab.workers.dev/">
+<meta property="og:image" content="https://1-day-reset.vercel.app/og.png">
+<meta property="og:url" content="https://1-day-reset.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="You bookmarked it. Let your AI run it on you.">
-<meta name="twitter:description" content="Dan Koe's 1-day reset in one tap. ChatGPT, Claude, Gemini, Grok and more.">
-<meta name="twitter:image" content="https://feedit.animevocab.workers.dev/og.png">
+<meta name="twitter:title" content="Dan Koe's How to fix your entire life in 1 day, run on you by your AI">
+<meta name="twitter:description" content="You bookmarked it. Now let your AI run it on you. One tap for ChatGPT, Claude, Gemini, Grok and more.">
+<meta name="twitter:image" content="https://1-day-reset.vercel.app/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b0c'/%3E%3Cpath d='M22 16h20a2 2 0 0 1 2 2v31l-12-8-12 8V18a2 2 0 0 1 2-2z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -45,7 +45,10 @@ button,a{touch-action:manipulation}
 .mark{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
 .mark svg{width:13px;height:15px}
 .top .essay{font:500 13.5px var(--sans);color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
-.top .essay:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.top .essay:hover,.top .ghb:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.top nav{display:flex;align-items:center;gap:8px}
+.top .ghb{width:35px;height:35px;border-radius:999px;display:grid;place-items:center;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line);flex:none}
+.top .ghb svg{width:17px;height:17px}
 
 /* hero */
 .hero{text-align:center;padding:clamp(34px,8vw,76px) 0 clamp(26px,5vw,40px);display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -53,7 +56,7 @@ button,a{touch-action:manipulation}
 .pill svg{flex:none;width:14px;height:14px;color:var(--ink)}
 .pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 h1{font:800 clamp(36px,9.4vw,72px)/1.02 var(--sans);letter-spacing:-.045em;max-width:15ch;text-wrap:balance}
-h1 span{color:var(--faint);display:block}
+h1 span{color:var(--faint);display:block;font-size:.62em;letter-spacing:-.035em;margin-bottom:.12em}
 .lede{font:400 clamp(15.5px,2.2vw,18px)/1.5 var(--sans);color:var(--mute);max-width:44ch;text-wrap:pretty}
 .seg{display:inline-flex;gap:3px;padding:4px;border-radius:999px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);margin-top:4px}
 .seg button{appearance:none;border:0;background:transparent;color:var(--mute);font:600 14px/1 var(--sans);padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
@@ -123,6 +126,17 @@ details[open] summary svg{transform:rotate(180deg)}
 .copybtn{appearance:none;border:0;cursor:pointer;font:600 12.5px var(--sans);color:var(--ink);background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:6px 11px}
 footer{padding:28px 0 max(36px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;font:400 13px/1.55 var(--sans);color:var(--faint);text-align:center;align-items:center}
 footer a{color:var(--mute)}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--term);color:var(--termink);border-radius:var(--r);padding:12px 12px 12px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),var(--shadow)}
+.cmd code{flex:1;min-width:0;font:400 clamp(12.5px,3.4vw,14.5px)/1.5 var(--mono);overflow-wrap:anywhere}
+.cmd code span{display:inline-block;max-width:100%}
+.cmd code b{color:#9fe0c8;font-weight:400;margin-right:.6ch;-webkit-user-select:none;user-select:none}
+.cmd .copybtn{background:rgba(255,255,255,.1);color:var(--termink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);flex:none}
+.skillrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:12px;font:500 13px/1.4 var(--sans);color:var(--mute)}
+.skillrow .agents{display:flex;align-items:center;gap:6px}
+.skillrow .agents i{width:26px;height:26px;border-radius:8px;background:var(--logo);display:grid;place-items:center}
+.skillrow .agents svg{width:16px;height:16px}
+.gh{display:inline-flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font:600 13.5px var(--sans);padding:8px 13px;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.gh svg{width:16px;height:16px}
 .toast{position:fixed;left:50%;bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));z-index:20;transform:translate(-50%,24px);opacity:0;pointer-events:none;
   display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);font:600 14px/1.35 var(--sans);padding:12px 16px 12px 12px;border-radius:16px;box-shadow:0 18px 40px -10px rgba(0,0,0,.45);transition:opacity .22s,transform .22s}
 .toast .logo{width:28px;height:28px;border-radius:8px;background:var(--panel)}
@@ -131,21 +145,21 @@ footer a{color:var(--mute)}
 
 /* landscape phones: tighter hero */
 @media (orientation:landscape) and (max-height:500px){.hero{padding:22px 0 18px;gap:12px} h1{font-size:clamp(30px,5vw,44px)}}
-@media (max-width:359px){.wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))} .top .essay{padding:7px 10px;font-size:12.5px} .tile{padding:11px} .name{font-size:14px}}
+@media (max-width:359px){.wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))} .top .essay{padding:7px 10px;font-size:12.5px} .top .essay .long{display:none} .brand{font-size:15px} .tile{padding:11px} .name{font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="wrap top">
-  <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M1.5 0h10A1.5 1.5 0 0 1 13 1.5V15l-6.5-4L0 15V1.5A1.5 1.5 0 0 1 1.5 0z" fill="currentColor"/></svg></span>feedit</a>
-  <a class="essay" href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1" target="_blank" rel="noopener">Read the essay ↗</a>
+  <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M1.5 0h10A1.5 1.5 0 0 1 13 1.5V15l-6.5-4L0 15V1.5A1.5 1.5 0 0 1 1.5 0z" fill="currentColor"/></svg></span>1-Day Reset</a>
+  <nav><a class="ghb" href="https://github.com/Atharva-Kanherkar/1-day-reset" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="essay" href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1" target="_blank" rel="noopener"><span class="long">Read the </span>essay ↗</a></nav>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <a class="pill" href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1" target="_blank" rel="noopener"><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M1.5 0h10A1.5 1.5 0 0 1 13 1.5V15l-6.5-4L0 15V1.5A1.5 1.5 0 0 1 1.5 0z" fill="currentColor"/></svg><span>Dan Koe · How to fix your entire life in 1 day</span></a>
-    <h1>You bookmarked it. <span>Let your AI run it on you.</span></h1>
-    <p class="lede">Pick your AI. It opens with the 1-day reset ready to go, and uses everything it already remembers about you.</p>
+    <a class="pill" href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1" target="_blank" rel="noopener"><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M1.5 0h10A1.5 1.5 0 0 1 13 1.5V15l-6.5-4L0 15V1.5A1.5 1.5 0 0 1 1.5 0z" fill="currentColor"/></svg><span>The essay everyone bookmarked</span></a>
+    <h1><span>Dan Koe's</span> How to fix your entire life in 1&nbsp;day</h1>
+    <p class="lede">You bookmarked it. You never did it. Tap your AI and it runs the whole thing on you, using everything it already remembers about you.</p>
     <div class="seg" role="group" aria-label="How honest">
       <button data-tone="brutal" aria-pressed="true">Brutal</button>
       <button data-tone="kind" aria-pressed="false">Kind</button>
@@ -168,6 +182,17 @@ footer a{color:var(--mute)}
       </div>
     </div>
     <div class="grid agents" id="agentGrid"></div>
+  </section>
+
+  <section class="block" aria-labelledby="skillH">
+    <div class="head">
+      <div>
+        <h2 id="skillH">Or install it as a skill <span class="tag">open source</span></h2>
+        <p>One command adds it to Claude Code, Codex, Cursor, OpenCode and other agents. Then just say "run the 1-day reset".</p>
+      </div>
+    </div>
+    <div class="cmd"><code id="skillCmd"><b>$</b>npx skills add <span>Atharva-Kanherkar/1-day-reset</span></code><button class="copybtn" data-copy="skill">Copy</button></div>
+    <div class="skillrow"><span class="agents" id="skillAgents"></span><a class="gh" id="repoLink" href="https://github.com/Atharva-Kanherkar/1-day-reset" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub ↗</a></div>
   </section>
 
   <section class="block" aria-labelledby="exH">
@@ -193,7 +218,8 @@ footer a{color:var(--mute)}
 
   <footer>
     <span>This page never sees your answers. It only opens your AI with a prompt.</span>
-    <span>Based on Dan Koe's <a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1" target="_blank" rel="noopener">How to fix your entire life in 1 day</a>. Logos belong to their owners.</span>
+    <span>Based on Dan Koe's <a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1" target="_blank" rel="noopener">How to fix your entire life in 1 day</a>. Unofficial, not affiliated with Dan Koe. Logos belong to their owners.</span>
+    <span>Open source: <a href="https://github.com/Atharva-Kanherkar/1-day-reset" target="_blank" rel="noopener">github.com/Atharva-Kanherkar/1-day-reset</a></span>
   </footer>
 </main>
 

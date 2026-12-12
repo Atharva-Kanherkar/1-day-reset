@@ -1,4 +1,4 @@
-import { chatPrompt, agentPrompt } from './prompts.js';
+import { chatPrompt, agentPrompt, REPO } from './prompts.js';
 import { CHAT, AGENTS } from './ais.js';
 import { LOGOS } from './logos.js';
 
@@ -88,8 +88,12 @@ function refresh() {
 $('chatGrid').append(...CHAT.map(chatTile));
 $('agentGrid').append(...AGENTS.map(agentTile));
 document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { tone = b.dataset.tone; refresh(); }));
+const SKILL_CMD = `npx skills add ${REPO.replace('https://github.com/', '')}`;
+$('skillAgents').innerHTML = ['claudecode', 'codex', 'cursor', 'opencode'].map((id) => `<i>${LOGOS[id]}</i>`).join('');
 document.querySelectorAll('.copybtn').forEach((b) => b.addEventListener('click', () => {
-  copy(prompts()[b.dataset.copy]).then((ok) => toast(b.dataset.copy === 'chat' ? 'openai' : 'claudecode', ok ? 'Copied.' : 'Copy failed.'));
+  const k = b.dataset.copy;
+  const text = k === 'skill' ? SKILL_CMD : prompts()[k];
+  copy(text).then((ok) => toast(k === 'chat' ? 'openai' : 'claudecode', ok ? (k === 'skill' ? 'Copied. Paste it in your terminal.' : 'Copied.') : 'Copy failed.'));
 }));
 refresh();
 

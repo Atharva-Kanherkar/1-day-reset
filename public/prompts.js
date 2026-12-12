@@ -1,12 +1,15 @@
 // The prompts are the product. Shared by the page and the tests.
 export const ESSAY = 'https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1';
+export const TITLE = 'How to fix your entire life in 1 day';
+export const SITE = '1-day-reset.vercel.app';
+export const REPO = 'https://github.com/Atharva-Kanherkar/1-day-reset';
 
-const TONE = {
+export const TONE = {
   brutal: 'Be brutally honest. No flattery, no therapy voice, no generic advice, no "it\'s okay". If the truth is uncomfortable, say it plainly. Quote my own past words back to me wherever you can.',
   kind: 'Be honest but warm, like a friend who believes in me and will not lie to me. No generic advice. Quote my own past words back to me wherever you can.',
 };
 
-const SECTIONS = `1. What I say I want vs what my behaviour shows I actually optimise for. If someone had filmed my last month, what would they conclude I want?
+export const SECTIONS = `1. What I say I want vs what my behaviour shows I actually optimise for. If someone had filmed my last month, what would they conclude I want?
 2. Anti-vision: an ordinary Tuesday in 2031 if nothing changes. Six specific, sensory lines.
 3. Vision: the same Tuesday if I change. Six lines.
 4. The lie: the one story I keep telling myself that keeps me stuck.
@@ -35,8 +38,7 @@ ${host}`;
 }
 
 // Read-only. Prints counts, dates, hours and repo names for the agent; nothing is written.
-export const SCRIPT = String.raw`bash <<'EOF'
-export LC_ALL=C
+export const RECEIPTS = String.raw`export LC_ALL=C
 me=$(git config --global user.email 2>/dev/null)
 now=$(date +%s)
 repos=$(find "$HOME" -maxdepth 4 \( -path "$HOME/.*" -o -name node_modules -o -name Library -o -name vendor \) -prune -o -type d -name .git -print 2>/dev/null | head -300)
@@ -74,13 +76,27 @@ echo "## browser bookmarks"
 for f in "$HOME/Library/Application Support/Google/Chrome/Default/Bookmarks" "$HOME/Library/Application Support/BraveSoftware/Brave-Browser/Default/Bookmarks" "$HOME/Library/Application Support/Microsoft Edge/Default/Bookmarks" "$HOME/Library/Application Support/Arc/User Data/Default/Bookmarks" "$HOME/.config/google-chrome/Default/Bookmarks" "$HOME/.config/BraveSoftware/Brave-Browser/Default/Bookmarks"; do
   if [ -f "$f" ]; then echo "$(grep -c '"type": "url"' "$f") saved in $(echo "$f" | awk -F/ '{print $(NF-2)}')"; fi
 done
-exit 0
-EOF`;
+exit 0`;
+
+export const SCRIPT = `bash <<'EOF'\n${RECEIPTS}\nEOF`;
+
+export const AGENT_RULES = 'read-only. Do not create, modify or delete anything, make no network calls, and never print secrets, tokens, emails or file contents.';
+
+export const CARD_RULE = 'Finish with this card in a code block, filled in, one line each, at most 70 characters a line. Counts only: no repo names, paths, people or emails.';
+
+export const agentCard = (host) => `THE 1-DAY RESET · run by <agent name> on my own machine
+receipts     <N> repos · <M> untouched 90+ days · peak commit hour <H>
+I say        <what I say I want>
+I do         <what the receipts say I optimise for>
+2031         <one-line anti-vision>
+the lie      <one line>
+tomorrow     <first hour>
+${host}`;
 
 export function agentPrompt({ tone = 'brutal', host }) {
   return `Run Dan Koe's "How to fix your entire life in 1 day" protocol on me (${ESSAY}), using evidence from this machine instead of my self-image.
 
-Rules: read-only. Do not create, modify or delete anything, make no network calls, and never print secrets, tokens, emails or file contents. Ask me before running anything other than the script below.
+Rules: ${AGENT_RULES} Ask me before running anything other than the script below.
 
 Step 1. Run this read-only script once and read the output. It prints counts, dates, hours and repo names only:
 
@@ -94,16 +110,9 @@ Step 3. ${TONE[tone]} Every claim must cite a receipt: a number from the output 
 
 ${SECTIONS}
 
-Finish with this card in a code block, filled in, one line each, at most 70 characters a line. Counts only: no repo names, paths, people or emails.
+${CARD_RULE}
 
-THE 1-DAY RESET · run by <agent name> on my own machine
-receipts     <N> repos · <M> untouched 90+ days · peak commit hour <H>
-I say        <what I say I want>
-I do         <what the receipts say I optimise for>
-2031         <one-line anti-vision>
-the lie      <one line>
-tomorrow     <first hour>
-${host}`;
+${agentCard(host)}`;
 }
 
 export const chatgptUrl = (prompt) => `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;

@@ -61,6 +61,12 @@ for (const [ename, engine] of [['chromium', chromium], ['webkit', webkit]]) {
       const clip = await p.evaluate(() => navigator.clipboard.readText());
       if (clip !== agentPrompt({ tone: 'brutal', host })) fails.push({ tag: `${ename} agent clipboard` });
     }
+    await p.click('.copybtn[data-copy="skill"]');
+    await p.waitForTimeout(250);
+    if (!/Paste it in your terminal/.test(await p.textContent('#toastText'))) fails.push({ tag: `${ename} skill toast` });
+    if (ename === 'chromium' && (await p.evaluate(() => navigator.clipboard.readText())) !== 'npx skills add Atharva-Kanherkar/1-day-reset') fails.push({ tag: `${ename} skill clipboard` });
+    if ((await p.getAttribute('#repoLink', 'href')) !== 'https://github.com/Atharva-Kanherkar/1-day-reset') fails.push({ tag: `${ename} repo link` });
+    if (!/Dan Koe's\s*How to fix your entire life in 1\s*day/.test(await p.textContent('h1'))) fails.push({ tag: `${ename} h1`, h1: await p.textContent('h1') });
     await p.click('[data-tone="kind"]');
     const kind = await p.getAttribute('.tile[data-id="chatgpt"]', 'href');
     if (!decodeURIComponent(kind).includes('honest but warm')) fails.push({ tag: `${ename} kind toggle` });

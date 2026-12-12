@@ -1,1 +1,1 @@
-{"name":"feedit","private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs"},"devDependencies":{"playwright-core":"1.58"}}
+{"name": "1-day-reset", "private": true, "type": "module", "scripts": {"test": "node --test test/*.test.mjs"}, "devDependencies": {"playwright-core": "1.58"}}
