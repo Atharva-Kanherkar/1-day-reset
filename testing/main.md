@@ -1,9 +1,34 @@
-# feedit (main) - Test Contract
+# 1-Day Reset (main) - Test Contract
 
 One static page that turns the "paste Dan Koe's 1-day reset into your AI" trend
 into one tap. No backend, no sign-in, nothing stored, zero cost per visitor.
 
 ## Functional Behavior
+
+### v3 (name, Dan Koe's title as the headline, open-source repo + skill, Vercel)
+
+- Name: **1-Day Reset**. Repo `github.com/Atharva-Kanherkar/1-day-reset`
+  (public, MIT). Hosted on Vercel at `https://1-day-reset.vercel.app`
+  (static, output directory `public/`); Cloudflare is no longer the host.
+- Headline banks on Dan Koe: h1 is his exact title, "Dan Koe's / How to fix
+  your entire life in 1 day". "You bookmarked it" moves to the lede.
+  `<title>` and the OG image carry the same title.
+- Header: name + GitHub link to the repo + "Read the essay".
+- New "Install it as a skill" section: copy button for
+  `npx skills add Atharva-Kanherkar/1-day-reset` (copies exactly that),
+  works for Claude Code, Codex, Cursor, OpenCode and other agents, plus a
+  "View on GitHub" link to the repo.
+- Footer: "Unofficial. Not affiliated with Dan Koe." and the repo link.
+- Skill at `skills/1-day-reset/`: `SKILL.md` (frontmatter `name: 1-day-reset`,
+  description under 1024 chars naming the trigger phrases) and
+  `scripts/receipts.sh`. Both are GENERATED from `public/prompts.js` by
+  `scripts/build-skill.mjs`, so the page and the skill never drift.
+  `SKILL.md` has the same rules, sections, tones (brutal default, kind on
+  request) and card as the agent prompt, points at `scripts/receipts.sh`
+  instead of inlining it, and falls back to memory + 5 questions when the
+  agent cannot run shell commands. Card's last line is the site host.
+- Repo also ships `install.sh` (claude/codex/cursor/opencode skill dirs,
+  `--agent`, `--dir`), README and LICENSE.
 
 ### v2 (redesign after user feedback: not responsive enough, too few AIs, UI not good)
 
@@ -49,6 +74,11 @@ into one tap. No backend, no sign-in, nothing stored, zero cost per visitor.
 
 ## Unit Tests (`node --test`)
 
+- `skill.sync` - committed `SKILL.md` and `receipts.sh` equal a fresh build
+  from `prompts.js`; `receipts.sh` equals the script inside the agent prompt.
+- `skill.frontmatter` - name matches the folder, lowercase/hyphens, description
+  under 1024 chars, body references `scripts/receipts.sh`, contains the card
+  with the site host.
 - `prompts.chat` - contains essay link, card, host; brutal and kind differ.
 - `prompts.urls` - ChatGPT/Claude URLs decode back to the exact prompt;
   encoded length under 6,000.
@@ -73,6 +103,12 @@ into one tap. No backend, no sign-in, nothing stored, zero cost per visitor.
 
 ## Smoke Tests (live)
 
+- v3: on `https://1-day-reset.vercel.app`: `/`, `/ais.js`, `/logos.js`,
+  `/og.png` 200; `/package.json`, `/skills/1-day-reset/SKILL.md`, `/test/...`,
+  `/testing/main.md` 404. Matrix rerun live: 0 failures, plus the skill copy
+  button and repo link checks.
+- v3: `npx skills add Atharva-Kanherkar/1-day-reset` into a scratch HOME
+  installs `SKILL.md` and `scripts/receipts.sh`.
 - `GET /` 200 with the headline; `/prompts.js`, `/og.png` 200.
 - `/wrangler.jsonc`, `/package.json`, `/test/prompts.test.mjs` 404.
 
