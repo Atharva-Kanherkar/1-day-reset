@@ -14,7 +14,7 @@ into one tap. No backend, no sign-in, nothing stored, zero cost per visitor.
 - **Copy for your agent:** copies the agent prompt for Claude Code, Codex,
   Cursor or OpenCode. It embeds a read-only bash script that prints receipts:
   repos with my commits, how many idle 90+ days, how many abandoned within 14
-  days, TODO/FIXME count, commit-hour histogram for the last year, shell
+  days, commit-hour histogram for the last year, shell
   history size, top first-words, shell hour histogram, browser bookmark counts.
 - **Copy for any other AI:** copies the chat prompt.
 - Both prompts: link to the essay, use what the AI already knows about me,
@@ -44,6 +44,8 @@ into one tap. No backend, no sign-in, nothing stored, zero cost per visitor.
   else's commits only, one under node_modules) and a zsh history containing
   `TOKEN=supersecret curl ...`:
   - totals line is right (2 repos with my commits, 1 abandoned in 14 days)
+  - finishes in under 20 s on a real 146-repo machine (TODO counting was
+    dropped: git grep alone cost ~40 s there)
   - hour histogram includes 02
   - output never contains `supersecret`, `TOKEN=` or the fixture email
   - the scratch HOME file tree is byte-identical before and after.
