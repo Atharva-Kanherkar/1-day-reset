@@ -5,6 +5,27 @@ into one tap. No backend, no sign-in, nothing stored, zero cost per visitor.
 
 ## Functional Behavior
 
+### v2 (redesign after user feedback: not responsive enough, too few AIs, UI not good)
+
+- New light UI with automatic dark mode (prefers-color-scheme). Clean
+  share-sheet layout: header, centered hero, honesty toggle, a grid of AI
+  tiles with their real logos (lobe-icons 1.107.0, MIT), an agents grid, an
+  example result with Chat / Agent tabs, the exact prompt, credit.
+- Chat AIs (10): ChatGPT, Claude, Gemini, Grok, Perplexity, Copilot, Meta AI,
+  DeepSeek, Le Chat, Qwen. Every tap copies the chat prompt AND opens the AI.
+  Tiles say "auto-fills" only where a logged-out probe showed the `?q=`
+  prefill working (ChatGPT, Perplexity, Grok, Le Chat) plus Claude (`?q=`,
+  unverifiable behind a bot wall); all others say "copy & paste" and open
+  the plain site.
+- Agents (6): Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf.
+  Tap copies the agent prompt; nothing opens.
+- Responsive with no horizontal overflow at 320, 360, 375, 390, 412, 430,
+  768, 1024, 1280, 1440, 1920 wide, 667x375 and 844x390 landscape, light and
+  dark, in Chromium AND WebKit (Safari engine). Every tile's logo renders
+  with a non-zero box.
+
+### v1
+
 - Hero: "You bookmarked it. You never read it. Let your AI run it on you."
 - Honesty toggle: `Brutal` (default) | `Kind`. Changes the prompt tone only.
 - **Open in ChatGPT:** link to `https://chatgpt.com/?q=<chat prompt>` (verified:
@@ -55,7 +76,12 @@ into one tap. No backend, no sign-in, nothing stored, zero cost per visitor.
 - `GET /` 200 with the headline; `/prompts.js`, `/og.png` 200.
 - `/wrangler.jsonc`, `/package.json`, `/test/prompts.test.mjs` 404.
 
-## E2E Tests (Playwright)
+## E2E Tests (Playwright, Chromium and WebKit)
+
+- v2: every chat tile has the right href (prefill URL or plain site), a
+  click copies the chat prompt (clipboard read) and shows a toast; every
+  agent tile copies the agent prompt; the matrix above has no overflow, no
+  console errors and visible logos.
 
 - ChatGPT button href decodes to the brutal chat prompt; toggling Kind
   updates it.
