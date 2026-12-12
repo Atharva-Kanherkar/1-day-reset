@@ -5,6 +5,12 @@ into one tap. No backend, no sign-in, nothing stored, zero cost per visitor.
 
 ## Functional Behavior
 
+### v3.1 (user: remove the pills and the icon)
+
+- No pills or tags anywhere: no hero pill above the h1, no RECEIPTS or
+  OPEN SOURCE tags, no bookmark icon. The brand is the text "1-Day Reset"
+  only. The OG image has no pill either.
+
 ### v3 (name, Dan Koe's title as the headline, open-source repo + skill, Vercel)
 
 - Name: **1-Day Reset**. Repo `github.com/Atharva-Kanherkar/1-day-reset`
