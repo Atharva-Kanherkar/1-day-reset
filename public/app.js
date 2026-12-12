@@ -82,7 +82,7 @@ function agentTile(ag) {
 
 function refresh() {
   const p = prompts();
-  document.querySelectorAll('#chatGrid .tile').forEach((t) => {
+  document.querySelectorAll('#featured .tile, #chatGrid .tile').forEach((t) => {
     const ai = CHAT.find((x) => x.id === t.dataset.id);
     t.href = ai.url(p.chat);
   });
@@ -91,12 +91,17 @@ function refresh() {
   document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tone === tone)));
 }
 
-$('chatGrid').append(...CHAT.map(chatTile));
+const featured = new Set(['chatgpt', 'claude', 'gemini']);
+for (const ai of CHAT) {
+  const tile = chatTile(ai);
+  if (featured.has(ai.id)) $('featured').insertBefore(tile, $('featured').lastElementChild);
+  else $('chatGrid').append(tile);
+}
 $('agentGrid').append(...AGENTS.map(agentTile));
 document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { tone = b.dataset.tone; refresh(); showTab(activeTab); }));
 const SKILL_CMD = `npx skills add ${REPO.replace('https://github.com/', '')}`;
 $('skillAgents').innerHTML = ['claudecode', 'codex', 'cursor', 'opencode'].map((id) => `<i>${LOGOS[id]}</i>`).join('');
-document.querySelectorAll('.copybtn').forEach((b) => b.addEventListener('click', () => {
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
   const k = b.dataset.copy;
   const text = k === 'skill' ? SKILL_CMD : prompts()[k];
   copy(text).then((ok) => ok && toast('', k === 'skill' ? 'Copied. Paste it in your terminal.' : 'Copied.'));
