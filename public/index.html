@@ -6,12 +6,12 @@
 <title>Dan Koe's How to fix your entire life in 1 day, run on you by your AI</title>
 <meta name="description" content="Dan Koe's How to fix your entire life in 1 day, run on you by the AI that already knows you. ChatGPT, Claude, Gemini, Grok, Perplexity and more, plus an open-source skill for Claude Code, Codex, Cursor and OpenCode.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f9fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Dan Koe's How to fix your entire life in 1 day, run on you by your AI">
 <meta property="og:description" content="What do your past chats say about you? Try the reset with ChatGPT, Claude, Gemini or your coding agent.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://1-day-reset.vercel.app/og.png?v=2">
+<meta property="og:image" content="https://1-day-reset.vercel.app/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dan Koe’s How to fix your entire life in 1 day. Example AI response about planning a book but never writing a paragraph.">
@@ -20,24 +20,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dan Koe's How to fix your entire life in 1 day, run on you by your AI">
 <meta name="twitter:description" content="What do your past chats say about you? Try the reset with ChatGPT, Claude, Gemini or your coding agent.">
-<meta name="twitter:image" content="https://1-day-reset.vercel.app/og.png?v=2">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/geist.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-normal.woff2" crossorigin>
+<meta name="twitter:image" content="https://1-day-reset.vercel.app/og.png?v=3">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque.woff2" crossorigin>
 <style>
-@font-face{font-family:Geist;src:url(/fonts/geist.woff2);font-weight:100 900;font-display:swap}
-@font-face{font-family:Instrument;src:url(/fonts/instrument-serif-normal.woff2);font-display:swap}
-@font-face{font-family:Instrument;src:url(/fonts/instrument-serif-italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:DMSans;src:url(/fonts/dm-sans.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Bricolage;font-weight:200 800;src:url(/fonts/bricolage-grotesque.woff2);font-display:swap}
 :root{
-  --bg:#faf9f5;--panel:#ffffff;--ink:#0b0b0c;--mute:#5f5f66;--faint:#9a9aa1;--line:rgba(11,11,12,.08);--line2:rgba(11,11,12,.14);
-  --logo:#f2f2ef;--chip:#ececE8;--shadow:0 1px 2px rgba(11,11,12,.05),0 8px 24px -14px rgba(11,11,12,.18);--lift:0 2px 4px rgba(11,11,12,.05),0 18px 40px -18px rgba(11,11,12,.28);
-  --ok:#16a34a;--term:#0e0f10;--termink:#e9e7e2;
-  --sans:Geist,ui-sans-serif,system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --bg:#f7f9fd;--panel:#ffffff;--ink:#0b1020;--mute:#526078;--faint:#9a9aa1;--line:rgba(30,52,100,.08);--line2:rgba(30,52,100,.14);
+  --logo:#eef2fc;--chip:#e6ebf6;--shadow:0 1px 2px rgba(30,52,100,.05),0 8px 24px -14px rgba(30,52,100,.18);--lift:0 2px 4px rgba(30,52,100,.05),0 18px 40px -18px rgba(30,52,100,.28);
+  --ok:#16a34a;--term:#111a30;--termink:#eef3ff;
+  --sans:DMSans,ui-sans-serif,system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  --r:13px;--accent:#b23b21;
+  --r:13px;--accent:#2456db;
 }
 @media (prefers-color-scheme:dark){
-  :root{--accent:#ff997f;--bg:#0b0b0c;--panel:#151517;--ink:#f4f4f5;--mute:#a1a1aa;--faint:#6f6f78;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
-    --logo:#202023;--chip:#1c1c1f;--shadow:0 1px 2px rgba(0,0,0,.4);--lift:0 18px 40px -18px rgba(0,0,0,.8);--ok:#22c55e;--term:#0e0f10}
+  :root{--accent:#91b4ff;--bg:#0b1020;--panel:#131c30;--ink:#f3f6ff;--mute:#b1bed7;--faint:#6f6f78;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+    --logo:#202c45;--chip:#1e2940;--shadow:0 1px 2px rgba(0,0,0,.4);--lift:0 18px 40px -18px rgba(0,0,0,.8);--ok:#22c55e;--term:#111a30}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -62,9 +61,9 @@ button,a{touch-action:manipulation}
 .top .ghb{width:44px}
 .brand{font-size:18px;letter-spacing:-.05em}
 .hero{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:4%;padding:clamp(36px,5vw,68px) 0}
-h1{font:400 clamp(56px,7.6vw,84px)/.99 Instrument,Georgia,serif;letter-spacing:-.027em}
+h1{font:760 clamp(42px,5.5vw,62px)/1.02 Bricolage,var(--sans);letter-spacing:-.04em}
 h1 span{display:block;font:650 18px/1.2 var(--sans);letter-spacing:-.035em;margin-bottom:14px}
-h1 em{color:var(--accent)}
+h1 em{font-style:normal;color:var(--accent)}
 .lede{font:400 17px/1.5 var(--sans);color:var(--mute);max-width:42ch;margin-top:20px;text-wrap:pretty}
 .seg{display:inline-flex;gap:3px;padding:4px;border-radius:999px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);margin-top:4px}
 .seg button{appearance:none;border:0;background:transparent;color:var(--mute);font:600 14px/1 var(--sans);padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
@@ -107,24 +106,24 @@ section.picker{padding-top:0}
 .tile .logo svg{height:27px;width:27px}
 .tile .go{top:8px;right:7px;width:13px;height:13px}
 .name{font-size:14px}
-.sample{background:var(--panel);border:1px solid var(--line2);box-shadow:0 14px 32px -18px #39200d33;border-radius:16px;padding:clamp(18px,2.6vw,32px)}
+.sample{background:var(--panel);border:1px solid var(--line2);box-shadow:0 14px 32px -18px #234d9c29;border-radius:16px;padding:clamp(18px,2.6vw,32px)}
 .sample header,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sample header{font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
 .tabs button{border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font:550 14px var(--sans);color:var(--mute);min-height:44px}
 .tabs button[aria-selected=true]{border-color:var(--accent);color:var(--ink)}
 #shot{padding-top:20px}
 #shot p{font-size:15px;color:var(--mute)}
-#shot blockquote{font:400 clamp(30px,3vw,38px)/1.1 Instrument,Georgia,serif;letter-spacing:-.01em;margin:14px 0 22px;text-wrap:pretty}
+#shot blockquote{font:580 clamp(22px,2.25vw,28px)/1.22 var(--sans);letter-spacing:-.035em;margin:14px 0 22px;text-wrap:pretty}
 #shot strong{color:var(--accent);font-weight:600}
 @media(max-width:780px){
 .hero{grid-template-columns:1fr;gap:22px;padding:26px 0}
-h1{font-size:clamp(48px,12.8vw,72px)}
+h1{font-size:clamp(34px,10.1vw,64px)}
 h1 span{font-size:16px;margin-bottom:8px}
 .lede{margin-top:13px;font-size:16px}
 .sample{padding:6px 16px 16px}
 #shot{padding-top:12px}
 #shot p{font-size:14px}
-#shot blockquote{margin:8px 0 12px;font-size:27px}
+#shot blockquote{margin:8px 0 12px;font-size:21px}
 }
 @media(max-width:374px){
 .tile{gap:6px;padding:10px 6px}
@@ -148,7 +147,7 @@ footer a{color:var(--mute)}
 .cmd{display:flex;align-items:center;gap:12px;background:var(--term);color:var(--termink);border-radius:var(--r);padding:12px 12px 12px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),var(--shadow)}
 .cmd code{flex:1;min-width:0;font:400 clamp(12.5px,3.4vw,14.5px)/1.5 var(--mono);overflow-wrap:anywhere}
 .cmd code span{display:inline-block;max-width:100%}
-.cmd code b{color:#9fe0c8;font-weight:400;margin-right:.6ch;-webkit-user-select:none;user-select:none}
+.cmd code b{color:#99c2ff;font-weight:400;margin-right:.6ch;-webkit-user-select:none;user-select:none}
 .cmd .copybtn{background:rgba(255,255,255,.1);color:var(--termink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);flex:none}
 .skillrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:12px;font:500 13px/1.4 var(--sans);color:var(--mute)}
 .skillrow .agents{display:flex;align-items:center;gap:6px}
@@ -167,7 +166,7 @@ footer a{color:var(--mute)}
 @media(max-width:780px) and (max-height:740px){
 .hero{gap:14px;padding:16px 0}
 .lede{font-size:15px;line-height:1.35}
-#shot blockquote{font-size:24px}
+#shot blockquote{font-size:20px}
 .sample{padding:0 12px 12px}
 }
 @media(max-width:359px){.wrap{padding-inline:12px}.brand{font-size:15px}.top .long{display:none}}

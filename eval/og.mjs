@@ -11,13 +11,13 @@ try {
   });
   await page.addStyleTag({content:`
     .hero{height:630px;padding:54px;grid-template-columns:1.1fr 1fr;gap:32px}
-    h1{font-size:93px}
+    h1{font-size:66px}
     h1 span{font-size:34px;margin-bottom:24px}
     .tabs,#shot p:last-child{display:none}
     .sample header{font-size:22px;padding-bottom:18px}
     #shot p{font-size:23px}
-    #shot blockquote{font-size:48px;margin:24px 0 0}
-    .hero>div:after{content:"Run it with your AI ↗";display:block;font:550 29px Geist;margin-top:36px}
+    #shot blockquote{font-size:35px;margin:24px 0 0}
+    .hero>div:after{content:"Run it with your AI ↗";display:block;font:550 29px DMSans;margin-top:36px}
   `});
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:'public/og.png'});
