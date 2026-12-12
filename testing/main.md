@@ -11,8 +11,8 @@ into one tap. No backend, no sign-in, nothing stored, zero cost per visitor.
   share-sheet layout: header, centered hero, honesty toggle, a grid of AI
   tiles with their real logos (lobe-icons 1.107.0, MIT), an agents grid, an
   example result with Chat / Agent tabs, the exact prompt, credit.
-- Chat AIs (10): ChatGPT, Claude, Gemini, Grok, Perplexity, Copilot, Meta AI,
-  DeepSeek, Le Chat, Qwen. Every tap copies the chat prompt AND opens the AI.
+- Chat AIs (12): ChatGPT, Claude, Gemini, Grok, Perplexity, Copilot, Meta AI,
+  DeepSeek, Le Chat, Qwen, Kimi, Poe. 6 columns on desktop (two even rows). Every tap copies the chat prompt AND opens the AI.
   Tiles say "auto-fills" only where a logged-out probe showed the `?q=`
   prefill working (ChatGPT, Perplexity, Grok, Le Chat) plus Claude (`?q=`,
   unverifiable behind a bot wall); all others say "copy & paste" and open
