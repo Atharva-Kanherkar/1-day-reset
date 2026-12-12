@@ -50,7 +50,7 @@ function chatTile(ai) {
   a.target = '_blank';
   a.rel = 'noopener';
   a.setAttribute('aria-label', `${ai.name}: ${ai.fill ? 'opens with the prompt filled in' : 'copies the prompt and opens it'}`);
-  a.innerHTML = `<span class="logo">${LOGOS[ai.logo]}</span>${ARROW}<span><span class="name">${ai.name}</span><span class="how"><i class="dot${ai.fill ? ' on' : ''}"></i>${ai.fill ? 'auto-fills' : 'copy &amp; paste'}</span></span>`;
+  a.innerHTML = `<span class="logo">${LOGOS[ai.logo]}</span>${ARROW}<span><span class="name">${ai.name}</span><span class="how">${ai.fill ? 'Auto-fill' : 'Paste in app'}</span></span>`;
   a.addEventListener('click', () => {
     const text = prompts().chat;
     copy(text).then((ok) => {
@@ -67,7 +67,7 @@ function agentTile(ag) {
   b.type = 'button';
   b.dataset.id = ag.id;
   b.setAttribute('aria-label', `${ag.name}: copy the agent prompt`);
-  b.innerHTML = `<span class="logo">${LOGOS[ag.logo]}</span>${COPY}<span><span class="name">${ag.name}</span><span class="how">copy prompt</span></span>`;
+  b.innerHTML = `<span class="logo">${LOGOS[ag.logo]}</span>${COPY}<span><span class="name">${ag.name}</span><span class="how">Copy prompt</span></span>`;
   b.addEventListener('click', () => {
     copy(prompts().agent).then((ok) => toast(ag.logo, ok ? `Copied. Paste it into ${ag.name}.` : `Couldn't copy. Use "See the exact prompts" below.`));
   });
@@ -97,35 +97,34 @@ document.querySelectorAll('.copybtn').forEach((b) => b.addEventListener('click',
 }));
 refresh();
 
-// ---------- example (fictional) ----------
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const kv = (rows) => rows.map(([k, v]) => `<div class="kv"><span class="k">${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
 
-const CHAT_CARD = `<div class="card"><div class="t">THE 1-DAY RESET · run on me by ChatGPT</div>${kv([
-  ['you said', '"i\'ll start once work calms down" (March)'],
-  ['I say', 'I want my own thing'],
-  ['I do', 'optimise for never being judged'],
-  ['2031', 'same desk, better excuses, 400 more saved posts'],
-  ['the lie', '"I\'m just not ready yet"'],
-  ['tomorrow', '6:30, write one page before opening X'],
-])}<div class="d">${esc(host)}</div></div>`;
-
-const AGENT_CARD = `<div class="term"><div class="bar"><i></i><i></i><i></i><span>claude</span></div><div class="card"><div class="d">&gt; ran the receipts script · 146 repos · 18s</div><br><div class="t">THE 1-DAY RESET · run by Claude Code on my own machine</div>${kv([
-  ['receipts', '38 repos · 29 untouched 90+ days · peak commit hour 2am'],
-  ['I say', 'I want to ship my own product'],
-  ['I do', 'start things, polish the setup, quit at the hard middle'],
-  ['2031', 'six more side projects, same job, still pushing at 2am'],
-  ['the lie', '"I\'ll launch when it\'s ready"'],
-  ['tomorrow', '7:00, ship the ugliest working version of one repo'],
-])}<div class="d">${esc(host)}</div></div></div>`;
-
+// Illustrative excerpts only. Never read the visitor's AI response.
+const tabs = [...document.querySelectorAll('.tabs button')];
 function showTab(which) {
-  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === which)));
+  for (const tab of tabs) {
+    const active = tab.dataset.tab === which;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    if (active) $('shot').setAttribute('aria-labelledby', tab.id);
+  }
   $('shot').innerHTML = which === 'chat'
-    ? `<div class="bubble">Run Dan Koe's "How to fix your entire life in 1 day" on me. I bookmarked it and never did it…</div><div class="reply"><span class="logo">${LOGOS.openai}</span><div class="body"><span>You asked for honest, so here it is. Going by our chats since March…</span>${CHAT_CARD}</div></div>`
-    : AGENT_CARD;
+    ? `<p>You said “I want to write a book.”</p>
+       <blockquote>“You’ve asked me for 14 writing routines. You’ve never sent me a paragraph.”</blockquote>
+       <p><strong>Tomorrow</strong> · Write 100 words before breakfast.</p>`
+    : `<p>Git receipts · 38 repos, 29 untouched for 90 days.</p>
+       <blockquote>“You keep starting new projects to avoid showing anyone the last one.”</blockquote>
+       <p><strong>Tomorrow</strong> · Send one working demo to a friend.</p>`;
 }
-$('tabChat').innerHTML = `${LOGOS.openai}Chat`;
-$('tabAgent').innerHTML = `${LOGOS.claudecode}Agent`;
-document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => showTab(tab.dataset.tab));
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = tabs[event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1-index];
+    next.click();
+    next.focus();
+  });
+});
 showTab('chat');
+
+$('review').addEventListener('click', () => { $('peek').open = true; });
