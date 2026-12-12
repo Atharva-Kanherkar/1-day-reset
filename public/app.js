@@ -93,7 +93,7 @@ function refresh() {
 
 $('chatGrid').append(...CHAT.map(chatTile));
 $('agentGrid').append(...AGENTS.map(agentTile));
-document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { tone = b.dataset.tone; refresh(); }));
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { tone = b.dataset.tone; refresh(); showTab(activeTab); }));
 const SKILL_CMD = `npx skills add ${REPO.replace('https://github.com/', '')}`;
 $('skillAgents').innerHTML = ['claudecode', 'codex', 'cursor', 'opencode'].map((id) => `<i>${LOGOS[id]}</i>`).join('');
 document.querySelectorAll('.copybtn').forEach((b) => b.addEventListener('click', () => {
@@ -106,20 +106,33 @@ refresh();
 
 // Illustrative excerpts only. Never read the visitor's AI response.
 const tabs = [...document.querySelectorAll('.tabs button')];
+const examples = {
+  chat: {
+    context: 'You said “I want to write a book.”',
+    brutal: 'You’ve asked me for 14 writing routines. You’ve never sent me a paragraph.',
+    kind: 'You’ve explored 14 ways to write. Let’s try one messy paragraph together.',
+    action: 'Write 100 words before breakfast.'
+  },
+  agent: {
+    context: 'Git receipts · 29 of 38 repos idle for 90 days.',
+    brutal: 'You keep starting new projects to avoid showing anyone the last one.',
+    kind: 'You’re good at starting. Give one project a chance to meet its first user.',
+    action: 'Send a working demo to a friend.'
+  }
+};
+let activeTab = 'chat';
 function showTab(which) {
+  activeTab = which;
   for (const tab of tabs) {
     const active = tab.dataset.tab === which;
     tab.setAttribute('aria-selected', String(active));
     tab.tabIndex = active ? 0 : -1;
     if (active) $('shot').setAttribute('aria-labelledby', tab.id);
   }
-  $('shot').innerHTML = which === 'chat'
-    ? `<p>You said “I want to write a book.”</p>
-       <blockquote>“You’ve asked me for 14 writing routines. You’ve never sent me a paragraph.”</blockquote>
-       <p><strong>Tomorrow</strong> · Write 100 words before breakfast.</p>`
-    : `<p>Git receipts · 38 repos, 29 untouched for 90 days.</p>
-       <blockquote>“You keep starting new projects to avoid showing anyone the last one.”</blockquote>
-       <p><strong>Tomorrow</strong> · Send one working demo to a friend.</p>`;
+  const example = examples[which];
+  $('shot').innerHTML = `<p>${example.context}</p>
+    <blockquote>“${example[tone]}”</blockquote>
+    <p><strong>Tomorrow</strong> ${example.action}</p>`;
 }
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => showTab(tab.dataset.tab));
