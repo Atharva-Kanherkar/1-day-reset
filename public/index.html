@@ -42,8 +42,6 @@ button,a{touch-action:manipulation}
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:6px}
 .brand{display:inline-flex;align-items:center;gap:9px;font:700 16px/1 var(--sans);letter-spacing:-.02em;text-decoration:none}
-.mark{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
-.mark svg{width:13px;height:15px}
 .top .essay{font:500 13.5px var(--sans);color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
 .top .essay:hover,.top .ghb:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
 .top nav{display:flex;align-items:center;gap:8px}
@@ -52,9 +50,6 @@ button,a{touch-action:manipulation}
 
 /* hero */
 .hero{text-align:center;padding:clamp(34px,8vw,76px) 0 clamp(26px,5vw,40px);display:flex;flex-direction:column;align-items:center;gap:18px}
-.pill{display:inline-flex;align-items:center;gap:8px;max-width:100%;font:500 13px/1.3 var(--sans);color:var(--mute);text-decoration:none;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line),var(--shadow);border-radius:999px;padding:7px 14px 7px 10px}
-.pill svg{flex:none;width:14px;height:14px;color:var(--ink)}
-.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 h1{font:800 clamp(36px,9.4vw,72px)/1.02 var(--sans);letter-spacing:-.045em;max-width:15ch;text-wrap:balance}
 h1 span{color:var(--faint);display:block;font-size:.62em;letter-spacing:-.035em;margin-bottom:.12em}
 .lede{font:400 clamp(15.5px,2.2vw,18px)/1.5 var(--sans);color:var(--mute);max-width:44ch;text-wrap:pretty}
@@ -71,7 +66,6 @@ section.block{padding:clamp(18px,4vw,28px) 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:7px;height:7px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px var(--faint);display:inline-block;flex:none}
 .dot.on{background:var(--ok);box-shadow:none}
-.tag{font:700 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);padding:5px 8px;border-radius:999px}
 
 /* tiles */
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
@@ -151,13 +145,12 @@ footer a{color:var(--mute)}
 </head>
 <body>
 <header class="wrap top">
-  <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M1.5 0h10A1.5 1.5 0 0 1 13 1.5V15l-6.5-4L0 15V1.5A1.5 1.5 0 0 1 1.5 0z" fill="currentColor"/></svg></span>1-Day Reset</a>
+  <a class="brand" href="/">1-Day Reset</a>
   <nav><a class="ghb" href="https://github.com/Atharva-Kanherkar/1-day-reset" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="essay" href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1" target="_blank" rel="noopener"><span class="long">Read the </span>essay ↗</a></nav>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <a class="pill" href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1" target="_blank" rel="noopener"><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M1.5 0h10A1.5 1.5 0 0 1 13 1.5V15l-6.5-4L0 15V1.5A1.5 1.5 0 0 1 1.5 0z" fill="currentColor"/></svg><span>The essay everyone bookmarked</span></a>
     <h1><span>Dan Koe's</span> How to fix your entire life in 1&nbsp;day</h1>
     <p class="lede">You bookmarked it. You never did it. Tap your AI and it runs the whole thing on you, using everything it already remembers about you.</p>
     <div class="seg" role="group" aria-label="How honest">
@@ -177,7 +170,7 @@ footer a{color:var(--mute)}
   <section class="block" aria-labelledby="agentH">
     <div class="head">
       <div>
-        <h2 id="agentH">Or hand it to your coding agent <span class="tag">receipts</span></h2>
+        <h2 id="agentH">Or hand it to your coding agent</h2>
         <p>It runs a read-only script first: abandoned repos, 2am commits, saved bookmarks. Then it judges you with numbers.</p>
       </div>
     </div>
@@ -187,7 +180,7 @@ footer a{color:var(--mute)}
   <section class="block" aria-labelledby="skillH">
     <div class="head">
       <div>
-        <h2 id="skillH">Or install it as a skill <span class="tag">open source</span></h2>
+        <h2 id="skillH">Or install it as a skill</h2>
         <p>One command adds it to Claude Code, Codex, Cursor, OpenCode and other agents. Then just say "run the 1-day reset".</p>
       </div>
     </div>

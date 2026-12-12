@@ -11,7 +11,6 @@ await p.evaluate(async () => {
   document.body.innerHTML = `
   <div style="position:fixed;inset:0;background:#f6f6f3;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;color:#111">
     <div style="position:absolute;left:64px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center;gap:26px">
-      <div style="align-self:flex-start;font:500 17px system-ui;color:#444;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:8px 16px">You bookmarked it. Let your AI run it on you.</div>
       <div style="font:800 64px/1.02 system-ui;letter-spacing:-.045em"><span style="display:block;color:#8a8a86;font-size:40px;letter-spacing:-.035em;margin-bottom:6px">Dan Koe's</span>How to fix your<br>entire life in 1&nbsp;day</div>
       <div style="display:flex;gap:10px">${ids.map((id) => `<div style="width:48px;height:48px;border-radius:13px;background:#fff;border:1px solid rgba(0,0,0,.08);display:grid;place-items:center;color:#111"><div style="width:26px;height:26px">${LOGOS[id].replace('<svg', '<svg width="26" height="26"')}</div></div>`).join('')}</div>
     </div>
