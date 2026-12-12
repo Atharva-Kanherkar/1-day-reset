@@ -26,11 +26,16 @@ function legacyCopy(text) {
   return ok;
 }
 
-function copy(text) {
+async function copy(text) {
   if (navigator.clipboard && window.isSecureContext) {
-    return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* try selection */ }
   }
-  return Promise.resolve(legacyCopy(text));
+  if (legacyCopy(text)) return true;
+  $('manualText').value = text;
+  $('manual').showModal();
+  $('manualText').focus();
+  $('manualText').select();
+  return false;
 }
 
 let toastTimer;
@@ -54,8 +59,9 @@ function chatTile(ai) {
   a.addEventListener('click', () => {
     const text = prompts().chat;
     copy(text).then((ok) => {
+      if (!ok) return;
       if (ai.fill) toast(ai.logo, `Opening ${ai.name}. Prompt copied too, in case it's empty.`);
-      else toast(ai.logo, ok ? `Copied. Paste it into ${ai.name}.` : `Couldn't copy. Use "See the exact prompts" below.`);
+      else toast(ai.logo, `Copied. Paste it into ${ai.name}.`);
     });
   });
   return a;
@@ -69,7 +75,7 @@ function agentTile(ag) {
   b.setAttribute('aria-label', `${ag.name}: copy the agent prompt`);
   b.innerHTML = `<span class="logo">${LOGOS[ag.logo]}</span>${COPY}<span><span class="name">${ag.name}</span><span class="how">Copy prompt</span></span>`;
   b.addEventListener('click', () => {
-    copy(prompts().agent).then((ok) => toast(ag.logo, ok ? `Copied. Paste it into ${ag.name}.` : `Couldn't copy. Use "See the exact prompts" below.`));
+    copy(prompts().agent).then((ok) => ok && toast(ag.logo, `Copied. Paste it into ${ag.name}.`));
   });
   return b;
 }
@@ -93,7 +99,7 @@ $('skillAgents').innerHTML = ['claudecode', 'codex', 'cursor', 'opencode'].map((
 document.querySelectorAll('.copybtn').forEach((b) => b.addEventListener('click', () => {
   const k = b.dataset.copy;
   const text = k === 'skill' ? SKILL_CMD : prompts()[k];
-  copy(text).then((ok) => toast(k === 'chat' ? 'openai' : 'claudecode', ok ? (k === 'skill' ? 'Copied. Paste it in your terminal.' : 'Copied.') : 'Copy failed.'));
+  copy(text).then((ok) => ok && toast('', k === 'skill' ? 'Copied. Paste it in your terminal.' : 'Copied.'));
 }));
 refresh();
 
@@ -128,3 +134,16 @@ tabs.forEach((tab, index) => {
 showTab('chat');
 
 $('review').addEventListener('click', () => { $('peek').open = true; });
+
+$('share').addEventListener('click', async () => {
+  const url = new URL('/', location.origin).href;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  if (await copy(url)) toast('', 'Link copied.');
+});
