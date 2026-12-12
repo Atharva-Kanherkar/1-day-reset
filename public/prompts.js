@@ -25,7 +25,7 @@ ${SECTIONS}
 Finish with this card in a code block, filled in, one line each, so I can screenshot it:
 
 THE 1-DAY RESET · run on me by <your name>
-you told me  <something I actually said, quoted>
+you said     <something I actually said, quoted>
 I say        <what I say I want>
 I do         <what I actually optimise for>
 2031         <one-line anti-vision>
